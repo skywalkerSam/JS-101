@@ -5015,7 +5015,115 @@ You just need to **find the API that fits your needs**.
 
 ## The DOM (Document Object Model)
 
-DOM is **a programming interface** that lets us **interact with HTML documents**.
+DOM is a programming interface that lets us **interact with HTML documents**.
+
+With the DOM, you can **add**, **modify**, or **delete elements** on a webpage.
+
+- You can even make your website _interactive_ by making elements **listen** to, and **respond to events**.
+
+&nbsp;
+
+in the DOM, an HTML document is represented as a **tree of nodes**.
+
+- **Each** element **node** represents **an HTML element** from the HTML document:
+
+  ```html
+  <!DOCTYPE html>
+
+  <html lang="en">
+    <head>
+      <title>DOM Example</title>
+    </head>
+
+    <body>
+      <h1>What is the DOM?</h1>
+      <h2>Let's learn about the DOM</h2>
+    </body>
+  </html>
+
+  <!-- 
+  Document
+  ========
+  
+  HTML
+  -----
+  
+  - Head
+    - Title
+  - Body
+    - H1
+    - H2    
+  -->
+  ```
+
+  - The _HTML document_ is the **root node** in the DOM hierarchy.
+    - it has one _child_ node, the `html` element.
+      - This is the **root element** of the HTML document, since all other nodes descend from it.
+
+      - The `html` element has two children:
+        - The `head` element contains **metadata** about the document.
+          - it provides _essential information_ about the webpage.
+
+        - The `body` element contains the **visible content** of the webpage.
+
+&nbsp;
+
+You can access these elements with JavaScript, work with them in your code, and even modify them dynamically.
+
+That's the power of the DOM and Web APIs.
+
+&nbsp;
+
+To access these elements in JavaScript, you can use `getElementById()` and `querySelector()` methods.
+
+These methods are _Web APIs_, because they provide **standardized ways to interact with the DOM** using JavaScript.
+
+&nbsp;
+
+### `getElementById()`
+
+With `getElementById()`, you can get an object that represents the HTML element with the specified `id`.
+
+- Remember that `id`s must be _unique_ in every HTML document, so this method will only return _one Element object_.
+
+  ```js
+  const container = document.getElementById("container");
+  console.log(container);
+  ```
+
+  - You must pass the `id` within quotation marks(`""`) as an argument.
+
+&nbsp;
+
+### `querySelector()`
+
+With `querySelector()`, you can get **the first element** in the HTML document that matches the _CSS selector_ passed as argument.
+
+```js
+const sectionEl = document.querySelector("section");
+console.log(sectionEl);
+```
+
+if you want to select an element by its `class` name using `querySelector()`, you need to _prefix_ the class name with a dot (`.`).
+
+```js
+const highlightEl = document.querySelector(".highlight");
+console.log(highlightEl);
+```
+
+&nbsp;
+
+### `getElementsByClassName()`
+
+
+
+
+&nbsp;
+
+### `querySelectorAll()`
+
+
+
 
 &nbsp;
 
@@ -5044,12 +5152,3 @@ DOM is **a programming interface** that lets us **interact with HTML documents**
 &nbsp;
 
 &nbsp;
-
-&nbsp;
-
-&nbsp;
-
-&nbsp;
-
-&nbsp;
-
