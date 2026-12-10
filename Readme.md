@@ -5115,19 +5115,68 @@ console.log(highlightEl);
 
 ### `getElementsByClassName()`
 
-
-
-
 &nbsp;
 
 ### `querySelectorAll()`
 
+You can use this method to get a list of _all_ the DOM elements that match a specific CSS selector.
 
-
+```js
+document.querySelectorAll(selectors);
+```
 
 &nbsp;
 
+## DOM Nodes
+
+Just as a real tree has large and small branches connected in **a hierarchical structure**, DOM nodes also have _direct_ and _indirect_ relationships with one another.
+
+- A **parent node** is an element that _contains other elements_.
+
+- A **child node** is an element that is _contained within another element_.
+
+- **Sibling nodes** are elements that _share the same parent_.
+
+- **Descendant nodes** are elements that are _contained within another element_, either _directly_ or _indirectly_.
+  - An element is considered a _descendant_ of another one, if it can be reached by going through the DOM tree downwards from its ancestor.
+
+- An **ancestor node** is an element that is **higher up in the DOM tree hierarchy** than another element.
+
 &nbsp;
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>DOM Tree Example</title>
+  </head>
+  <body>
+    <h1>Heading 1</h1>
+    <p>Paragraph 1</p>
+    <ul>
+      <li>List item 1</li>
+      <li>List item 2</li>
+    </ul>
+  </body>
+</html>
+```
+
+- The root of the DOM tree is the `html` element.
+  - it's the _top-level_ container for all the content of an HTML document.
+
+  - All other nodes are _descendants_ of this root node.
+
+- The `body` element is the _parent_ of the `p` element, while the `p` element is a _child_ of the `body` element.
+
+- The two `li` elements share the same `ul` parent, so they are _siblings_.
+  - Similarly, the `h1` and `p` elements are _siblings_ because they share the same _parent_, the `body` element.
+
+- The list item `li` elements are _descendants_ of the `body` element, since they are _indirectly_ contained within it.
+  - The `body` element is an _ancestor_ of the list item `li` elements.
+
+&nbsp;
+
+##
 
 &nbsp;
 
