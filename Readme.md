@@ -5113,17 +5113,124 @@ console.log(highlightEl);
 
 &nbsp;
 
-### `getElementsByClassName()`
-
-&nbsp;
-
-### `querySelectorAll()`
+## `querySelectorAll()`
 
 You can use this method to get a list of _all_ the DOM elements that match a specific CSS selector.
 
 ```js
 document.querySelectorAll(selectors);
 ```
+
+- Call it on the `document` object and pass a string(`""`) with the CSS selectors as an argument.
+  - The argument must be a **valid CSS selector** string.
+    - Otherwise, a `SyntaxError` exception will be thrown.
+
+- `querySelectorAll()` _returns_ a `NodeList` object, a collection of nodes that match the specified CSS selector.
+  - The list will contain _one Element_ object for _each element_ that matches the CSS selectors.
+    - The elements will be in the order in which they appear in the HTML document.
+
+    - if _no_ matches are found, the list will be _empty_.
+
+Get all the elements of a specific _type_:
+
+```js
+document.querySelectorAll("div");
+```
+
+All elements with a specific _class_:
+
+```js
+document.querySelectorAll(".rounded");
+```
+
+<!-- All elements with a specific `id`:
+
+```js
+document.querySelectorAll("#logo");
+``` -->
+
+All elements with a specific _attribute_, like all links that take users to a specific URL:
+
+```js
+document.querySelectorAll("a[href='https://www.freecodecamp.org/']");
+```
+
+All `li` items within an `ul` element with the _class_ `ingredients`:
+
+```js
+document.querySelectorAll("ul.ingredients li");
+```
+
+&nbsp;
+
+Since the method will return a collection of nodes(`NodeList`), you can assign this collection to a _variable_ and use it in your programs to work with the individual elements.
+
+```js
+const matches = document.querySelectorAll(selectors);
+```
+
+For example, if you have this `ul` with three `li` items:
+
+```js
+<ul class="ingredients">
+  <li>Flour</li>
+  <li>Cheese</li>
+  <li>Water</li>
+</ul>
+```
+
+You can call the `querySelectorAll()` method to match all `li` items within the `ul` with the class `ingredients` and assign the _return_ value to the `matches` constant:
+
+```js
+const matches = document.querySelectorAll("ul.ingredients li");
+```
+
+This will _return_ a collection of `3` nodes. _Each node_ represents an `li` element:
+
+```js
+// NodeList(3)
+{
+  0: `<li>Flour</li>`,
+  1: `<li>Cheese</li>`,
+  2: `<li>Water</li>`,
+  length: 3,
+}
+```
+
+&nbsp;
+
+### `NodeList`
+
+A `NodeList` is an _**array-like**_ collection: you can access its items by _index_ and iterate over it, but it is **NOT an array** and does NOT have every array method.
+
+- For example, `map()` is not available directly on a `NodeList`.
+  - You can use `Array.from(matches)` or `[...matches]` to _create an array_ when you need array methods.
+
+You can access the _individual elements_ of the collection with their _corresponding indices_.
+
+```js
+console.log(matches[0]);
+console.log(matches[1]);
+console.log(matches[2]);
+```
+
+The output:
+
+```html
+<li>Flour</li>
+<li>Cheese</li>
+<li>Water</li>
+```
+
+&nbsp;
+
+## `innerHTML` & `createElement()`
+
+
+
+&nbsp;
+
+## `getElementsByClassName()`
 
 &nbsp;
 
