@@ -5340,6 +5340,104 @@ Because of this, it's usually _recommended_ to use `textContent` instead, to ins
 
 &nbsp;
 
+## `innerText`
+
+`innerText` represents the **visible text** content of the HTML element and its descendants.
+
+- This property DOES NOT include _hidden_ text or HTML tags, only rendered text.
+
+&nbsp;
+
+For example, here you can see a `div` element that contains two paragraphs:
+
+```html
+<div id="container">
+  <p>Hello, World!</p>
+  <p>I'm learning JavaScript</p>
+  <p hidden>I'm burnt out m'lord.(</p>
+</div>
+```
+
+If we get a reference to this HTML element in our JavaScript code using `getElementById()`, we can access the `innerText` property of this element:
+
+```js
+const container = document.getElementById("container");
+console.log(container.innerText);
+```
+
+This is the inner text of this element:
+
+```text
+Hello, World!
+I'm learning JavaScript
+```
+
+- The property _returns_ a string with the text contained within the element, including text from its _descendants_.
+
+- `innerText` only returns the text that is **visible at the particular moment** when the string is requested.
+  - if a child element is _hidden_, its text WOULD NOT be visible.
+
+&nbsp;
+
+You can **set** the `innerText` of an HTML element like this:
+
+```js
+const container = document.getElementById("container");
+container.innerText = "JavaScript is awesome!";
+```
+
+- This will **replace the existing text** and add a line break element (`br`) element for every line break.
+
+&nbsp;
+
+`NOTE:` Since `innerText` takes visibility into account, getting its value triggers a process called "**reflow**", that **recalculates the position of certain elements** on the website. This process can be **computationally intensive**, so you should **avoid** triggering it if possible.
+
+&nbsp;
+
+## `textContent` (Recommended)
+
+`textContent` returns the plain text content of an element, including **all the text** within its descendants; **visible and hidden**.
+
+The most important difference between `innerText` and `textContent` is that `textContent` always _returns_ the **full text content** of an HTML element and its descendants, regardless of whether it's visible or hidden.
+
+&nbsp;
+
+```html
+<div id="container">
+  <p>Hello, World!</p>
+  <p hidden>I'm learning JavaScript</p>
+</div>
+```
+
+if an HTML element is NOT visible, like you can see over here, where we’ve hidden the second paragraph, its text will still be included in this property:
+
+```js
+const container = document.getElementById("container");
+console.log(container.textContent);
+```
+
+The output:
+
+```text
+Hello, World!
+I'm learning JavaScript
+```
+
+`textContent` will also include the content of elements like `script` and `style`.
+
+&nbsp;
+
+it is recommended to use the `textContent` property to insert plain text, instead of using `innerHTML`.
+
+```js
+const container = document.getElementById("container");
+container.textContent = "New content";
+```
+
+- if you try to **replace** the value of `textContent` on a node, it will **remove all its child nodes** and _replace_ them with a **single text node** containing the _new string_:
+
+&nbsp;
+
 ## `createElement()`
 
 Another way to create a new node is by using the `createElement()` method.
@@ -5360,6 +5458,8 @@ const img = document.createElement("img");
 
 - The `createElement()` method _returns_ a new `HTMLElement` object if the document is an `HTMLDocument`. Else, it returns an `Element` object.
 
+&nbsp;
+
 Once you have this new element ready, you can add it to the DOM as a child of another existing element using the `appendChild()` method, or you can insert it at a specific location using other methods.
 
 - Choose the one that best fits your needs.
@@ -5374,13 +5474,11 @@ container.appendChild(img);
 
 &nbsp;
 
-## `innerText`, `textContent`
+## `appendChild()`
 
 &nbsp;
 
-&nbsp;
-
-&nbsp;
+## `removeChild()`
 
 &nbsp;
 
