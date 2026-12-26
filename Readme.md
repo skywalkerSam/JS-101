@@ -5476,11 +5476,73 @@ container.appendChild(img);
 
 ## `appendChild()`
 
+The `appendChild()` method is used to **add a node to the end** of the list of _children_ of a specified _parent_ node.
+
+```js
+parentNode.appendChild(newNode);
+```
+
+Here's an example:
+
+```html
+<ul id="desserts">
+  <li>Cake</li>
+  <li>Pie</li>
+</ul>
+```
+
+```js
+// To access that list inside the JavaScript file, we can use the getElementById() method:
+const dessertsList = document.getElementById("desserts");
+
+// Then we need to create a new list item element using the createElement() method:
+const listItem = document.createElement("li");
+
+// To add text content to the new list item element, you can use the textContent property:
+listItem.textContent = "Cookies";
+
+// To add that node to the end of the list of children of the ul element, we can use the appendChild() method:
+dessertsList.appendChild(listItem);
+```
+
+- Now the list will show Cake, Pie, and Cookies.
+
 &nbsp;
 
 ## `removeChild()`
 
+To **remove a node** from the DOM, you can use the `removeChild()` method.
+
+```js
+parentNode.removeChild(childNode);
+```
+
+Here's an example:
+
+```html
+<section id="example-section">
+  <h2>Example sub heading</h2>
+  <p>first paragraph</p>
+  <p>second paragraph</p>
+</section>
+```
+
+```js
+// We can access the section element inside of the JavaScript file using the getElementById() method:
+const sectionEl = document.getElementById("example-section");
+
+// Once we have the reference to the section element, we can then access that last paragraph using the querySelector() method:
+const lastParagraph = document.querySelector("#example-section p:last-of-type");
+
+// Now that we have the parent and child nodes, we can remove the last paragraph element from the section element using the removeChild() method:
+sectionEl.removeChild(lastParagraph);
+```
+
+- Now there only will be the first paragraph `p` element.
+
 &nbsp;
+
+##
 
 &nbsp;
 
